@@ -68,4 +68,11 @@ dependencies {
 Then refresh your gradle project and regen your run configurations, and you're good to go!
 
 ## Usage
-Almost all of the files useful to you as a mod developer will be found in the [`api`](https://github.com/Tslat/TslatEntityStatus/tree/1.19.3/Common/src/main/java/net/tslat/tes/api) package
+Almost all of the files useful to you as a mod developer will be found in the [`api`](https://github.com/Tslat/TslatEntityStatus/tree/1.19.3/Common/src/main/java/net/tslat/tes/api) package.
+
+Of particular note are the following classes, which are most likely to contain the things you're looking for:
+* [TESAPI](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESAPI.java) - General access for most areas of the mod on any platform
+* [TESConstants](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESConstants.java) - Access to mod-constants, including platform-agnostic [utils](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/util/TESUtil.java) and [networking](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/core/networking/TESNetworking.java) access
+* [TESHudElement](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESHudElement.java) - Base interface for all TES HUD element renderers
+* [TESParticle](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESParticle.java) - Base interface for all TES particle implementations
+

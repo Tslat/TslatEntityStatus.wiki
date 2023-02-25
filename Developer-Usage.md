@@ -64,3 +64,5 @@ dependencies {
     }
 }
 ```
+
+Then refresh your gradle project and regen your run configurations, and you're good to go!

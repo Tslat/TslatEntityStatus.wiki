@@ -15,7 +15,7 @@ All configuration options are the same across all platforms.
 | hudTargetDistance | 64 | How close (in blocks) the player has to be to render a HUD for an entity under the crosshairs | 4 | 256 |
 | hudTargetGracePeriod | 10 | How long (in ticks) after looking away from an entity before its HUD should stop rendering | 0 | ~ |
 | hudEntityRender | true | Whether the TES HUD should render the entity's image | - | - |
-| healthRenderType | 
+| healthRenderType | COMBINED | Select the health render type for the TES HUD<br>Options:<br>NUMERIC - Use numeric values for health only<br>BAR - Use a health-bar style render<br>COMBINED - Use a health-bar style render with numeric values overlaid | - | - |
 | hudHealthBarSegments | 
 | hudHealthBarLength | 
 | hudEntityDamageTint | 

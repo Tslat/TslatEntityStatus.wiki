@@ -8,9 +8,28 @@ First we'll need to add in the maven repo and dependency to the build.gradle fil
 ```
 repositories {
  ...other repositories here
-  maven {
-      name = "TslatEntityStatus (TES) Maven Repo"
-      url = "https://repo.repsy.io/mvn/tslat/tslatentitystatus"
-  }
+
+	maven {
+		name = "TslatEntityStatus (TES) Maven Repo"
+		url = "https://repo.repsy.io/mvn/tslat/tslatentitystatus"
+	}
+}
+```
+
+Then add in the dependency to your dependencies block:
+**Forge:**
+```
+dependencies {
+...other dependencies here
+
+	implementation fg.deobf("net.tslat.tes:TES-forge-${project.minecraft_version}:${project.tes_version}")
+	// Example: implementation fg.deobf("net.tslat.tes:TES-forge-1.19.3:1.0.1")
+}
+```
+
+**Fabric:**
+```
+dependencies {
+
 }
 ```

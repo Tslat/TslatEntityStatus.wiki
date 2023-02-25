@@ -32,6 +32,20 @@ dependencies {
 }
 ```
 
+### Mixin Plugin markers
+You'll need to add plugin marker support to your `settings.gradle` file so that MixinGradle can function properly:
+```
+pluginManagement {
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.toString() == 'org.spongepowered.mixin') {
+                useModule("org.spongepowered:mixingradle:${requested.version}")
+            }
+        }
+    }
+}
+```
+
 ### Forge Mixin Support
 TES uses mixins to run, and if you're on Forge you will need to include mixin support for it to run in your IDE
 ```groovy

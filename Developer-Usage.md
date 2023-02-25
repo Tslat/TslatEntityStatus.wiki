@@ -18,7 +18,7 @@ repositories {
 
 Then add in the dependency to your dependencies block:
 **Forge:**
-```
+```groovy
 dependencies {
 ...other dependencies here
 
@@ -27,9 +27,10 @@ dependencies {
 }
 ```
 
-**Fabric:**
-```
+**Fabric/Quilt:**
+```groovy
 dependencies {
-
+	modImplementation "net.tslat.tes:TES-fabric-${project.minecraft_version}:${project.tes_version}"
+	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3-1.0.1"
 }
 ```

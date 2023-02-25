@@ -5,7 +5,7 @@ This opens the mod up for plenty of inter-compatibility options in an easy-to-us
 
 ## Setup
 First we'll need to add in the maven repo and dependency to the build.gradle file
-`maven {
+```maven {
 		name = "TslatEntityStatus (TES) Maven Repo"
 		url = "https://repo.repsy.io/mvn/tslat/tslatentitystatus"
-	}`
+	}```

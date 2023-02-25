@@ -31,3 +31,36 @@ dependencies {
 	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3-1.0.1"
 }
 ```
+
+### Forge Mixin Support
+TES uses mixins to run, and if you're on Forge you will need to include mixin support for it to run in your IDE
+```groovy
+// Include the mixin plugin in your plugins block at the top of your build.gradle
+plugins {
+	id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
+}
+
+// Then add the refmap properties to your run configurations
+runs {
+	client {
+		// Other existing lines here
+		property 'mixin.env.remapRefMap', 'true'
+		property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
+	}
+
+	server {
+		// Other existing lines here
+		property 'mixin.env.remapRefMap', 'true'
+		property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
+	}
+}
+
+// Then add the annotations processor to your dependencies
+dependencies {
+	// Other dependencies here
+
+    if (System.getProperty("idea.sync.active") != "true") {
+        annotationProcessor 'org.spongepowered:mixin:0.8.3:processor'
+    }
+}
+```

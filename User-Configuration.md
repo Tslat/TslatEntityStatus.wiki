@@ -10,3 +10,34 @@ All configuration options are the same across all platforms.
 | entityTrackingDistance | 64 | How close (in blocks) entities should be before TES starts tracking them | 8 | 512 |
 | cacheCleanFrequency | 400 | How frequently TES should clear out its tracking cache. Generally this should stay at default, but if you are noticing issues you can try adjusting it | 20 | ~ |
 | hudEnabled | true | Whether the TES HUD should be enabled or not | - | - |
+| hudTargetDistance | 64 | How close (in blocks) the player has to be to render a HUD for an entity under the crosshairs | 4 | 256 |
+| hudTargetGracePeriod | 10 | How long (in ticks) after looking away from an entity before its HUD should stop rendering | 0 | ~ |
+| hudEntityRender | true | Whether the TES HUD should render the entity's image | - | - |
+| healthRenderType | 
+| hudHealthBarSegments | 
+| hudHealthBarLength | 
+| hudEntityDamageTint | 
+| hudEntityName | 
+| hudArmour | 
+| hudEntityName | 
+| hudPotionIcons | 
+| hudOpacity | 
+| hudBarFontBackingOpacity | 
+| inWorldBarsEnabled | 
+| inWorldHudActivation | 
+| inWorldBarsRenderType | 
+| inWorldHudOpacity | 
+| inWorldBarsLength | 
+| inWorldBarsSegments | 
+| inWorldHudEntityName | 
+| inWorldHudArmour | 
+| inWorldHudEntityIcons | 
+| inWorldHudPotionIcons | 
+| inWorldHudNameOverride | 
+| inWorldHudManualVerticalOffset | 
+| tesParticlesEnabled | 
+| particleDecimalPoints | 
+| particleScale | 
+| verbalHealthParticles | 
+| damageParticleColour | 
+| healParticleColour | 

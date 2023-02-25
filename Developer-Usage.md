@@ -74,7 +74,7 @@ dependencies {
 	// Other dependencies here
 
     if (System.getProperty("idea.sync.active") != "true") {
-        annotationProcessor 'org.spongepowered:mixin:0.8.3:processor'
+        annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     }
 }
 ```

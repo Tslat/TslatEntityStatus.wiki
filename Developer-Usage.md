@@ -76,3 +76,16 @@ Of particular note are the following classes, which are most likely to contain t
 * [TESHudElement](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESHudElement.java) - Base interface for all TES HUD element renderers
 * [TESParticle](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESParticle.java) - Base interface for all TES particle implementations
 
+## Adding a TES Particle
+TES makes particle access easy! Simply make a new instance of `TESParticle` or one of its existing subclasses, then pass it to `TESAPI#addTESParticle`
+The rest will be taken care of for you.
+
+Rendering, positioning, validity, and everything else is handled inside the TESParticle instance
+Naturally, TES's particles are **client-side** only, and so particles must be added on the client-side. TES does not provide functionality for adding particles from the server
+
+## Adding a TES HUD Element
+TES has two 'HUD' components; the on-screen HUD, and the in-world HUD.
+Both of these components are handled simultaneously in the same instance of `TESHudElement`
+
+To add your own HUD element, create a new instance of `TESHudElement` and pass it to `TESAPI#addTESHudElement` at mod-initialization time along with its ID, and the rest will be handled for you.
+Elements added to the HUD will be dependably-ordered, with each sequential being pre-positioned relative to the last element automatically before your `render` method is called

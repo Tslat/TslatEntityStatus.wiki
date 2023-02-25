@@ -66,3 +66,6 @@ dependencies {
 ```
 
 Then refresh your gradle project and regen your run configurations, and you're good to go!
+
+## Usage
+Almost all of the files useful to you as a mod developer will be found in the [`api`](https://github.com/Tslat/TslatEntityStatus/tree/1.19.3/Common/src/main/java/net/tslat/tes/api) package

@@ -7,7 +7,7 @@ All configuration options are the same across all platforms.
 ## Config options
 | Config Key | Default Value | Description | Min Value | Max Value |
 |------------|---------------|-------------|-----------|-----------|
-|------------|---------------|-------------|-----------|-----------|
+| | | **General Settings** | | |
 | entityTrackingDistance | 64 | How close (in blocks) entities should be before TES starts tracking them | 8 | 512 |
 | cacheCleanFrequency | 400 | How frequently TES should clear out its tracking cache. Generally this should stay at default, but if you are noticing issues you can try adjusting it | 20 | ~ |
 | hudEnabled | true | Whether the TES HUD should be enabled or not | - | - |

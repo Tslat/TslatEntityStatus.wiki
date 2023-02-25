@@ -8,4 +8,5 @@ First we'll need to add in the maven repo and dependency to the build.gradle fil
 ```maven {
     name = "TslatEntityStatus (TES) Maven Repo"
     url = "https://repo.repsy.io/mvn/tslat/tslatentitystatus"
-}```
+}
+```

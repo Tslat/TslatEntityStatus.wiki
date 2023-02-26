@@ -34,7 +34,7 @@ dependencies {
 
 ### Mixin Plugin markers
 You'll need to add plugin marker support to your `settings.gradle` file so that MixinGradle can function properly:
-```
+```groovy
 pluginManagement {
     resolutionStrategy {
         eachPlugin {

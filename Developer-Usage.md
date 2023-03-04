@@ -20,7 +20,7 @@ Then add in the dependency to your dependencies block:
 ```groovy
 dependencies {
 	implementation fg.deobf("net.tslat.tes:TES-forge-${project.minecraft_version}:${project.tes_version}")
-	// Example: implementation fg.deobf("net.tslat.tes:TES-forge-1.19.3:1.0.1")
+	// Example: implementation fg.deobf("net.tslat.tes:TES-forge-1.19.3:1.0.2")
 }
 ```
 
@@ -28,7 +28,7 @@ dependencies {
 ```groovy
 dependencies {
 	modImplementation "net.tslat.tes:TES-fabric-${project.minecraft_version}:${project.tes_version}"
-	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3-1.0.1"
+	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3-1.0.2"
 }
 ```
 

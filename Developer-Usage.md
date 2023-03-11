@@ -28,7 +28,7 @@ dependencies {
 ```groovy
 dependencies {
 	modImplementation "net.tslat.tes:TES-fabric-${project.minecraft_version}:${project.tes_version}"
-	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3-1.0.2"
+	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3:1.0.2"
 }
 ```
 

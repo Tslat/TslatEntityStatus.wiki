@@ -85,10 +85,11 @@ Then refresh your gradle project and regen your run configurations, and you're g
 Almost all of the files useful to you as a mod developer will be found in the [`api`](https://github.com/Tslat/TslatEntityStatus/tree/1.19.3/Common/src/main/java/net/tslat/tes/api) package.
 
 Of particular note are the following classes, which are most likely to contain the things you're looking for:
-* [TESAPI](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESAPI.java) - General access for most areas of the mod on any platform
-* [TESConstants](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESConstants.java) - Access to mod-constants, including platform-agnostic [utils](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/util/TESUtil.java) and [networking](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/core/networking/TESNetworking.java) access
-* [TESHudElement](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESHudElement.java) - Base interface for all TES HUD element renderers
-* [TESParticle](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/TESParticle.java) - Base interface for all TES particle implementations
+* [TESAPI](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/api/TESAPI.java) - General access for most areas of the mod on any platform
+* [TESConstants](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/api/TESConstants.java) - Access to mod-constants, including platform-agnostic [utils](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/util/TESUtil.java) and [networking](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/core/networking/TESNetworking.java) access
+* [TESHudElement](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/api/TESHudElement.java) - Base interface for all TES HUD element renderers
+* [TESParticle](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/api/TESParticle.java) - Base interface for all TES particle implementations
+* [TESParticleClaimant](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/core/particle/TESParticleClaimant.java) - Base interface for particle claims
 
 ## Adding a TES Particle
 TES makes particle access easy! Simply make a new instance of `TESParticle` or one of its existing subclasses, then pass it to `TESAPI#addTESParticle`
@@ -103,3 +104,12 @@ Both of these components are handled simultaneously in the same instance of `TES
 
 To add your own HUD element, create a new instance of `TESHudElement` and pass it to `TESAPI#addTESHudElement` at mod-initialization time along with its ID, and the rest will be handled for you.
 Elements added to the HUD will be dependably-ordered, with each sequential being pre-positioned relative to the last element automatically before your `render` method is called
+
+## Handling damage particles for custom damage (Submitting a claim)
+TES has a built-in system that allows for third-party mods to 'claim' some or all of the damage of an attack from either the server or client-side, allowing that mod to then generate its own particle in its place.
+In short, what this means is that you can do custom particles for custom damage types, or just special particles of your own making at damage time, instead of the default TES particle.
+
+To do this, you submit a 'claim' for some amount of damage, as the damage is being done.
+This requires two steps:
+1. You register a 'claimant' on the client-side. This is essentially your handler that handles your claims. Your claimant is called when a claim is made, and you can add new custom particles to the adder provided. You then return the amount of damage remaining after your claim, which allows for TES or other mods to handle the remaining amount as needed
+2. You submit a 'claim'. This is done through `TESAPI#submitParticleClaim`. You send through the ID of the claimant you want to handle the claim, and optionally any additional data (such as the intended amount of damage to claim), and your claimant will receive that at the time of the claim.

@@ -7,7 +7,9 @@ This opens the mod up for plenty of inter-compatibility options in an easy-to-us
 First we'll need to add in the maven repo and dependency to the build.gradle file
 ### Repository
 
-**Forge:**
+<details>
+<summary>Forge</summary>
+
 ```groovy
 repositories {
 	maven {
@@ -17,7 +19,11 @@ repositories {
 }
 ```
 
-**Fabric:**
+</details>
+
+<details>
+<summary>Fabric</summary>
+
 ```groovy
 repositories {
 	maven {
@@ -35,10 +41,14 @@ repositories {
 }
 ```
 
+</details>
+
 ### Dependency
 Then add in the dependency to your dependencies block:
 
-**Forge:**
+<details>
+<summary>Forge</summary>
+
 ```groovy
 dependencies {
 	implementation fg.deobf("net.tslat.tes:TES-forge-${project.minecraft_version}:${project.tes_version}")
@@ -46,36 +56,13 @@ dependencies {
 }
 ```
 
-**Fabric/Quilt:**
-```groovy
-dependencies {
-	modImplementation "net.tslat.tes:TES-fabric-${project.minecraft_version}:${project.tes_version}"
-	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3:1.1"
-	modLocalRuntime "maven.modrinth:midnightlib:1.4.0"
-	// Need to add MidnightLib because fabric doesn't do transitive deps on included jars
-}
-```
-
-### Mixin Plugin markers
-You'll need to add plugin marker support to your `settings.gradle` file so that MixinGradle can function properly:
-```groovy
-pluginManagement {
-    resolutionStrategy {
-        eachPlugin {
-            if (requested.id.toString() == 'org.spongepowered.mixin') {
-                useModule("org.spongepowered:mixingradle:${requested.version}")
-            }
-        }
-    }
-}
-```
 
 ### Forge Mixin Support
 TES uses mixins to run, and if you're on Forge you will need to include mixin support for it to run in your IDE
 ```groovy
 // Include the mixin plugin in your plugins block at the top of your build.gradle
 plugins {
-	id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
+	id 'org.spongepowered.mixin' version '0.7.+'
 }
 
 // Then add the refmap properties to your run configurations
@@ -99,6 +86,36 @@ dependencies {
 
     if (System.getProperty("idea.sync.active") != "true") {
         annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    }
+}
+```
+
+</details>
+
+<details>
+<summary>Fabric</summary>
+
+```groovy
+dependencies {
+	modImplementation "net.tslat.tes:TES-fabric-${project.minecraft_version}:${project.tes_version}"
+	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3:1.1"
+	modLocalRuntime "maven.modrinth:midnightlib:1.4.0"
+	// Need to add MidnightLib because fabric doesn't do transitive deps on included jars
+}
+```
+
+</details>
+
+### Mixin Plugin markers
+You'll need to add plugin marker support to your `settings.gradle` file so that MixinGradle can function properly:
+```groovy
+pluginManagement {
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.toString() == 'org.spongepowered.mixin') {
+                useModule("org.spongepowered:mixingradle:${requested.version}")
+            }
+        }
     }
 }
 ```

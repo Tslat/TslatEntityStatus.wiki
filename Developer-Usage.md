@@ -6,6 +6,8 @@ This opens the mod up for plenty of inter-compatibility options in an easy-to-us
 ## Setup
 First we'll need to add in the maven repo and dependency to the build.gradle file
 ### Repository
+
+**Forge:**
 ```groovy
 repositories {
 	maven {
@@ -14,8 +16,28 @@ repositories {
 	}
 }
 ```
+
+**Fabric:**
+```groovy
+repositories {
+	maven {
+		name = "TslatEntityStatus (TES) Maven Repo"
+		url = "https://dl.cloudsmith.io/public/tslat/tes/maven/"
+	}
+
+	// Need to include Modrinth API for MidnightLib
+	forRepository {
+		maven {
+			name = "Modrinth"
+			url = "https://api.modrinth.com/maven"
+		}
+	}
+}
+```
+
 ### Dependency
 Then add in the dependency to your dependencies block:
+
 **Forge:**
 ```groovy
 dependencies {
@@ -29,6 +51,8 @@ dependencies {
 dependencies {
 	modImplementation "net.tslat.tes:TES-fabric-${project.minecraft_version}:${project.tes_version}"
 	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3:1.1"
+	modLocalRuntime "maven.modrinth:midnightlib:1.4.0"
+	// Need to add MidnightLib because fabric doesn't do transitive deps on included jars
 }
 ```
 

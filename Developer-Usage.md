@@ -52,7 +52,7 @@ Then add in the dependency to your dependencies block:
 ```groovy
 dependencies {
 	implementation fg.deobf("net.tslat.tes:TES-forge-${project.minecraft_version}:${project.tes_version}")
-	// Example: implementation fg.deobf("net.tslat.tes:TES-forge-1.19.3:1.1")
+	// Example: implementation fg.deobf("net.tslat.tes:TES-forge-1.20.1:1.2")
 }
 ```
 

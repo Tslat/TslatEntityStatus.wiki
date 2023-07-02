@@ -44,4 +44,6 @@ All configuration options are the same across all platforms.
 | particleScale | 1 | Scale modifier for TES-Particles. The higher the value, the larger the particles | 0 | 1 |
 | verbalHealthParticles | true | Whether TES should do verbal health-status particles (E.G. INSTAKILL) in certain situations | | |
 | damageParticleColour | 0xFFFF0000 | What colour the damage-type particles should be. Value can be a packed int, byte, or hex value. Format is ARGB | | |
-| healParticleColour | 0xFF00FF00 | What colour the healing-type particles should be. Value can be a packed int, byte, or hex value. Format is ARGB | | |
+| healParticleColour | 0xFF00FF00 | What colour the healing-type particles should be. Value can be a packed int, byte, or hex value. Format is ARGB |
+| teamBasedDamageParticleColours | false | Whether TES should change the colour of damage particles to the colour of the team that dealt the damage (if applicable) |
+| |

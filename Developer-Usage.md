@@ -126,18 +126,19 @@ Then refresh your gradle project and regen your run configurations, and you're g
 Almost all of the files useful to you as a mod developer will be found in the [`api`](https://github.com/Tslat/TslatEntityStatus/tree/1.19.3/Common/src/main/java/net/tslat/tes/api) package.
 
 Of particular note are the following classes, which are most likely to contain the things you're looking for:
-* [TESAPI](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/api/TESAPI.java) - General access for most areas of the mod on any platform
-* [TESConstants](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/api/TESConstants.java) - Access to mod-constants, including platform-agnostic [utils](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/api/util/TESUtil.java) and [networking](https://github.com/Tslat/TslatEntityStatus/blob/1.19.3/Common/src/main/java/net/tslat/tes/core/networking/TESNetworking.java) access
-* [TESHudElement](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/api/TESHudElement.java) - Base interface for all TES HUD element renderers
-* [TESParticle](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/api/TESParticle.java) - Base interface for all TES particle implementations
-* [TESParticleClaimant](https://github.com/Tslat/TslatEntityStatus/blob/1.19.4/Common/src/main/java/net/tslat/tes/core/particle/TESParticleClaimant.java) - Base interface for particle claims
+* [TESAPI](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/TESAPI.java) - General access for most areas of the mod on any platform
+* [TESConstants](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/TESConstants.java) - Access to mod-constants, including platform-agnostic [utils](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/util/TESUtil.java) and [networking](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/core/networking/TESNetworking.java) access
+* [TESHudElement](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/TESHudElement.java) - Base interface for all TES HUD element renderers
+* [TESParticle](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/TESParticle.java) - Base interface for all TES particle implementations
+* [TESParticleClaimant](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/core/particle/TESParticleClaimant.java) - Base interface for particle claims
+* [TESParticleSourceHandler](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/core/particle/TESParticleSourceHandler.java) - Base interface for DamageSource-based particle claims
 
 ## Adding a TES Particle
 TES makes particle access easy! Simply make a new instance of `TESParticle` or one of its existing subclasses, then pass it to `TESAPI#addTESParticle`
 The rest will be taken care of for you.
 
 Rendering, positioning, validity, and everything else is handled inside the TESParticle instance
-Naturally, TES's particles are **client-side** only, and so particles must be added on the client-side. TES does not provide functionality for adding particles from the server
+While TES's particles are **client-side** only, the mod does allow you to add particles from the server-side. This is handled automatically for you if you use the API method mentioned above.
 
 ## Adding a TES HUD Element
 TES has two 'HUD' components; the on-screen HUD, and the in-world HUD.
@@ -146,7 +147,15 @@ Both of these components are handled simultaneously in the same instance of `TES
 To add your own HUD element, create a new instance of `TESHudElement` and pass it to `TESAPI#addTESHudElement` at mod-initialization time along with its ID, and the rest will be handled for you.
 Elements added to the HUD will be dependably-ordered, with each sequential being pre-positioned relative to the last element automatically before your `render` method is called
 
-## Handling damage particles for custom damage (Submitting a claim)
+## Handling damage particles for specific damage types (DamageSources)
+TES has a built-in system that allows for third-party mods to handle TESParticles specially, depending on the DamageSource of the latest attack.
+This allows for a mod to make special particles or other effects when an entity is damaged, predicated by the DamageSource of that attack, such as a special particle for fire damage, etc.
+
+To do this, you register your [TESParticleSourceHandler](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/core/particle/TESParticleSourceHandler.java) via `TESAPI#registerParticleSourceHandler` on the client side. This should be done at mod startup.
+
+From there, TES will check your handler for every damage event that occurs, and will defer to you when you want to handle the event.
+
+## Handling particles for specific events (Submitting a claim)
 TES has a built-in system that allows for third-party mods to 'claim' some or all of the damage of an attack from either the server or client-side, allowing that mod to then generate its own particle in its place.
 In short, what this means is that you can do custom particles for custom damage types, or just special particles of your own making at damage time, instead of the default TES particle.
 

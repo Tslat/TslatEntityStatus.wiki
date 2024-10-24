@@ -8,7 +8,7 @@ First we'll need to add in the maven repo and dependency to the build.gradle fil
 ### Repository
 
 <details>
-<summary>Forge</summary>
+<summary>Forge/NeoForge</summary>
 
 ```groovy
 repositories {
@@ -47,12 +47,24 @@ repositories {
 Then add in the dependency to your dependencies block:
 
 <details>
+<summary>NeoForge</summary>
+
+```groovy
+dependencies {
+	implementation fg.deobf("net.tslat.tes:TES-neoforge-${project.minecraft_version}:${project.tes_version}")
+	// Example: implementation fg.deobf("net.tslat.tes:TES-neoforge-1.21.1:1.6.4")
+}
+```
+
+</details>
+
+<details>
 <summary>Forge</summary>
 
 ```groovy
 dependencies {
 	implementation fg.deobf("net.tslat.tes:TES-forge-${project.minecraft_version}:${project.tes_version}")
-	// Example: implementation fg.deobf("net.tslat.tes:TES-forge-1.20.1:1.2")
+	// Example: implementation fg.deobf("net.tslat.tes:TES-forge-1.21.1:1.6.4")
 }
 ```
 
@@ -98,8 +110,8 @@ dependencies {
 ```groovy
 dependencies {
 	modImplementation "net.tslat.tes:TES-fabric-${project.minecraft_version}:${project.tes_version}"
-	// Example: modImplementation "net.tslat.tes:TES-fabric-1.19.3:1.1"
-	modLocalRuntime "maven.modrinth:midnightlib:1.4.0"
+	// Example: modImplementation "net.tslat.tes:TES-fabric-1.21.1:1.6.4"
+	modLocalRuntime "maven.modrinth:midnightlib:1.6.3-fabric"
 	// Need to add MidnightLib because fabric doesn't do transitive deps on included jars
 }
 ```
@@ -126,12 +138,12 @@ Then refresh your gradle project and regen your run configurations, and you're g
 Almost all of the files useful to you as a mod developer will be found in the [`api`](https://github.com/Tslat/TslatEntityStatus/tree/1.19.3/Common/src/main/java/net/tslat/tes/api) package.
 
 Of particular note are the following classes, which are most likely to contain the things you're looking for:
-* [TESAPI](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/TESAPI.java) - General access for most areas of the mod on any platform
-* [TESConstants](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/TESConstants.java) - Access to mod-constants, including platform-agnostic [utils](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/util/TESUtil.java) and [networking](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/core/networking/TESNetworking.java) access
-* [TESHudElement](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/TESHudElement.java) - Base interface for all TES HUD element renderers
-* [TESParticle](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/api/TESParticle.java) - Base interface for all TES particle implementations
-* [TESParticleClaimant](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/core/particle/TESParticleClaimant.java) - Base interface for particle claims
-* [TESParticleSourceHandler](https://github.com/Tslat/TslatEntityStatus/blob/1.20/Common/src/main/java/net/tslat/tes/core/particle/TESParticleSourceHandler.java) - Base interface for DamageSource-based particle claims
+* [TESAPI](https://github.com/Tslat/TslatEntityStatus/blob/1.21/Common/src/main/java/net/tslat/tes/api/TESAPI.java) - General access for most areas of the mod on any platform
+* [TESConstants](https://github.com/Tslat/TslatEntityStatus/blob/1.21/Common/src/main/java/net/tslat/tes/api/TESConstants.java) - Access to mod-constants, including platform-agnostic [utils](https://github.com/Tslat/TslatEntityStatus/blob/1.21/Forge/src/main/java/net/tslat/tes/util/TESUtil.java) and [networking](https://github.com/Tslat/TslatEntityStatus/blob/1.21/Forge/src/main/java/net/tslat/tes/networking/TESNetworking.java) access
+* [TESHudElement](https://github.com/Tslat/TslatEntityStatus/blob/1.21/Common/src/main/java/net/tslat/tes/api/TESHudElement.java) - Base interface for all TES HUD element renderers
+* [TESParticle](https://github.com/Tslat/TslatEntityStatus/blob/1.21/Common/src/main/java/net/tslat/tes/api/TESParticle.java) - Base interface for all TES particle implementations
+* [TESParticleClaimant](https://github.com/Tslat/TslatEntityStatus/blob/1.21/Common/src/main/java/net/tslat/tes/core/particle/TESParticleClaimant.java) - Base interface for particle claims
+* [TESParticleSourceHandler](https://github.com/Tslat/TslatEntityStatus/blob/1.21/Common/src/main/java/net/tslat/tes/core/particle/TESParticleSourceHandler.java) - Base interface for DamageSource-based particle claims
 
 ## Adding a TES Particle
 TES makes particle access easy! Simply make a new instance of `TESParticle` or one of its existing subclasses, then pass it to `TESAPI#addTESParticle`

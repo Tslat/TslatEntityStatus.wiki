@@ -51,8 +51,8 @@ Then add in the dependency to your dependencies block:
 
 ```groovy
 dependencies {
-	implementation fg.deobf("net.tslat.tes:TES-neoforge-${project.minecraft_version}:${project.tes_version}")
-	// Example: implementation fg.deobf("net.tslat.tes:TES-neoforge-1.21.1:1.6.4")
+	implementation "net.tslat.tes:TslatEntityStatus-neoforge-${project.minecraft_version}:${project.tes_version}"
+	// Example: implementation "net.tslat.tes:TslatEntityStatus-neoforge-1.21.6:1.9"
 }
 ```
 
